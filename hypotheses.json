@@ -73,15 +73,20 @@
    "prediction": "Plus de la moitie des mentions des categories CELESTIAL_BEING et NEGATIVE_ENTITY tombent dans les chapitres 6 a 16.",
    "refutation": "La moitie ou moins des mentions de ces categories tombent dans les chapitres 6 a 16, avec les motifs et le script indiques dans les donnees, sans modification.",
    "methode": "Meme methode que H003 : lancer test_h003.py sans le modifier, avec les motifs du lot 8 figes avant la mesure, et comparer la part des chapitres 6 a 16 au seuil de 50 %. Aucun motif, parametre ou critere ne sera modifie apres la mesure ; tout changement fera l'objet d'une nouvelle fiche. Mesure descriptive non determinante : part obtenue en excluant les formes qui ne sont pas des noms d'anges (Son of Man, Watchers, demons, Satan, Leviathan).",
-   "donnees": "Motifs figes avant la mesure : patterns_religieux.jsonl du depot sacred-texts-json-v2, commit 86d780e (lot 8 : 35 noms d'anges nommes du Livre d'Henoch, toutes positions) ; script test_h003.py de sacred-texts-analyzer, commit 3d7d513 ; fiche enregistree le 2026-12-09, avant toute mesure.",
-   "resultat": "",
+   "donnees": "Motifs figes avant la mesure : patterns_religieux.jsonl du depot sacred-texts-json-v2, commit 86d780e (lot 8 : 35 noms d'anges nommes du Livre d'Henoch, toutes positions) ; script test_h003.py de sacred-texts-analyzer, commit 3d7d513 ; fiche enregistree le 2026-12-09, avant toute mesure ; mesure du 2026-12-09.",
+   "resultat": "169 mentions des categories CELESTIAL_BEING et NEGATIVE_ENTITY dans les 109 chapitres ; 56 dans les chapitres 6 a 16, soit 33,1 % (seuil : plus de 50 %). Prediction refutee. Par rapport a H003 (134 mentions, 40 dans la fenetre, 29,9 %), l'extension ajoute 35 mentions, dont 16 dans les chapitres 6 a 16 (chapitre 6 : +14, chapitre 8 : +2), conformement a l'estimation declaree avant la mesure. Maximum au chapitre 69 (28 mentions). Sensibilite : en excluant les formes qui ne sont pas des noms d'anges (Son of Man 19, Watchers 14, demons 3, Satan 2, Leviathan 2), la part ne peut pas depasser 56 / 129 = 43,4 %. La limite de couverture signalee par H003 n'explique donc pas la refutation.",
    "limites": "Non independant de H003 : meme texte, meme critere, motifs etendus apres avoir vu le resultat de H003. Les noms ajoutes ont ete choisis par une regle independante du chapitre (mots a majuscule du texte entier, tries par frequence totale, script candidats_noms.py), mais la selection reste un choix de l'auteur. Ecartes : classes d'anges (Cherubin, Seraphin, Ophannin, Satans), formes d'attribution incertaine (Narel, Melkejal, Hilujaseph), Dudael (lieu). Trois formes encadrees de croix (chapitre 69) ne sont pas couvertes. Le texte numerise inclut des notes de l'editeur. Attente declaree avant la mesure : l'extension ajoute au plus environ 16 mentions dans les chapitres 6 a 16 (une par nom), alors qu'il en faudrait plus de 54 pour depasser 50 % : une refutation est tres probable. Dans l'application, NEGATIVE_ENTITY est affichee sous le libelle neutre 'Entites dissidentes' ; le nom technique est inchange.",
-   "statut": "en_cours",
+   "statut": "refutee",
    "historique": [
     {
      "date": "2026-12-09",
      "statut": "en_cours",
      "note": "Fiche enregistree avant toute mesure ; criteres, motifs (lot 8) et script figes."
+    },
+    {
+     "date": "2026-12-09",
+     "statut": "refutee",
+     "note": "Mesure faite avec test_h003.py inchange et les motifs du lot 8 : part de 33,1 % dans les chapitres 6 a 16 ; criteres inchanges."
     }
    ]
   }
