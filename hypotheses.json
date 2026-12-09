@@ -43,7 +43,6 @@
   },
   {
    "id": "H003",
-   "exemple": true,
    "titre": "Les noms d'anges d'Henoch se concentrent dans les chapitres des Veilleurs",
    "enonce": "Dans le Livre d'Henoch, la majorite des mentions de noms d'anges se trouve dans les chapitres 6 a 16.",
    "corpus": [
@@ -52,11 +51,17 @@
    "prediction": "Plus de la moitie des mentions de noms d'anges tombent dans les chapitres 6 a 16.",
    "refutation": "La moitie ou moins des mentions de noms d'anges tombent dans les chapitres 6 a 16.",
    "methode": "Compter, chapitre par chapitre, les entites des categories CELESTIAL_BEING et NEGATIVE_ENTITY, puis comparer la part des chapitres 6 a 16.",
-   "donnees": "",
-   "resultat": "",
-   "limites": "Depend de la couverture des motifs (noms d'anges a graphie variable) ; numerotation de l'edition de Charles (1913).",
-   "statut": "non_testee",
-   "historique": []
+   "donnees": "Livre d'Henoch, edition de Charles (1913) numerisee sur Wikisource (Enoch_complete.json, 109 chapitres) ; motifs patterns_religieux.jsonl du depot sacred-texts-json-v2 (commit 8cc928e) ; script test_h003.py de sacred-texts-analyzer (commit 3f62bd9) ; mesure du 2026-12-06.",
+   "resultat": "134 mentions d'entites CELESTIAL_BEING et NEGATIVE_ENTITY dans les 109 chapitres ; 40 dans les chapitres 6 a 16, soit 29,9 % (seuil de la prediction : plus de 50 %). Prediction refutee. Maximum au chapitre 71 (17 mentions). Sensibilite : en excluant toutes les formes qui ne sont pas des noms d'anges (Son of Man 19, Watchers 14, demons 3, Satan 2, Leviathan 2), la part ne peut pas depasser 40 / 94 = 42,6 %.",
+   "limites": "Depend de la couverture des motifs (noms d'anges a graphie variable) ; numerotation de l'edition de Charles (1913). Les categories comptees incluent des formes qui ne sont pas des noms d'anges, mais le verdict ne change pas si on les exclut. Les listes de noms des chapitres 6 et 8 ne sont probablement pas toutes couvertes par les motifs : la part ne depasserait 50 % qu'avec plus de 54 mentions supplementaires non detectees dans les chapitres 6 a 16. Test non independant : l'hypothese a ete ecrite avant la mesure, mais une analyse de concentration (anomalies.py) avait deja montre que ces noms se concentrent dans les chapitres 5 a 16 par rapport au hasard. Le texte numerise inclut des notes de l'editeur. Un test avec une couverture etendue des motifs serait une nouvelle fiche.",
+   "statut": "refutee",
+   "historique": [
+    {
+     "date": "2026-12-06",
+     "statut": "refutee",
+     "note": "Premier test par comptage des mentions (test_h003.py) : part de 29,9 % dans les chapitres 6 a 16 ; critere inchange."
+    }
+   ]
   }
  ]
 }
