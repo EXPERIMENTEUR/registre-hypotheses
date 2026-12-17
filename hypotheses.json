@@ -35,15 +35,20 @@
    "prediction": "Dans le graphe agrege de l'epopee, le lien Enkidu-Gilgamish a le poids le plus fort parmi tous les liens d'Enkidu.",
    "refutation": "Au moins un autre noeud du graphe a un poids de lien avec Enkidu strictement superieur a celui de Gilgamish. Une egalite ne refute pas : elle sera signalee comme telle.",
    "methode": "Blocs de 3 phrases construits tablette par tablette (texte nettoye, notes d'editeur et titres exclus), 12 tablettes, 658 blocs en tout, agreges en un seul graphe avec la fonction construire de graphe_personnages.py (6 categories, spaCy en_core_web_sm + EntityRuler avant ner, comme dans l'application). Poids d'un lien = nombre de blocs ou les deux noms apparaissent. Noeuds detectes, fixes avant mesure : Adad, Anu, Anunnaki, Aruru, Enkidu, Enlil, Erech, Gilgamish, Hades, Humbaba, Igigi, Ishtar, Ishullanu, Mashu, Napishtim, Nergal, Ninurta, Nisir, Set, Shamash, Shanabi, Siduri, Tree of Life. Aucun alias : aucune variante d'orthographe d'Enkidu ou de Gilgamish n'existe parmi ces noeuds. Tout autre noeud compte comme autre personnage.",
-   "donnees": "sacred-texts-json-v2 commit 7d744cc (gilgamesh_complete.json, patterns_religieux.jsonl) ; sacred-texts-analyzer commit f891f90. Le script de mesure sera publie avec le resultat.",
-   "resultat": "",
+   "donnees": "sacred-texts-json-v2 commit 7d744cc (gilgamesh_complete.json, patterns_religieux.jsonl) ; sacred-texts-analyzer commit f891f90. Scripts de mesure (test_h002.py, mesure_h002.py) publies dans sacred-texts-analyzer au commit 72fa02c ; le code de l'application est inchange depuis f891f90.",
+   "resultat": "Lien Enkidu-Gilgamish : 34 blocs communs sur 658. Autres liens d'Enkidu : Humbaba 8, Enlil 7, Erech 7, Anu 3, Nergal 3, Shamash 2, Aruru 1, Ishtar 1, Ninurta 1. Aucun lien n'est egal ou superieur a celui de Gilgamish : le critere de refutation n'est pas atteint. Le lien avec Gilgamish est plus de 4 fois superieur au meilleur autre.",
    "limites": "Le decoupage en blocs de 3 phrases est arbitraire. Le poids est brut, non normalise : Gilgamish (161 mentions) est le heros, un lien fort avec lui est en partie attendu. Les noms absents des motifs sont invisibles (Ea, Utnapishtim sous d'autres formes). Le noeud Set (1 mention) est probablement un faux positif. Une co-occurrence n'est pas une relation narrative. L'auteur n'a pas consulte les liens d'Enkidu et n'a pas parcouru toutes les tablettes avant d'enregistrer cette fiche.",
-   "statut": "en_cours",
+   "statut": "corroboree",
    "historique": [
     {
      "date": "2026-12-17",
      "statut": "en_cours",
      "note": "Fiche precisee et enregistree avant toute mesure des liens d'Enkidu. Noeuds et regles fixes ci-dessus."
+    },
+    {
+     "date": "2026-12-17",
+     "statut": "corroboree",
+     "note": "Mesure effectuee apres l'enregistrement de la fiche : lien Enkidu-Gilgamish 34, meilleur autre lien 8 (Humbaba). Critere de refutation non atteint."
     }
    ]
   },
