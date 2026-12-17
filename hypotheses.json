@@ -26,20 +26,26 @@
   },
   {
    "id": "H002",
-   "exemple": true,
+   "exemple": false,
    "titre": "Enkidu est surtout associe a Gilgamish",
    "enonce": "Dans l'Epopee de Gilgamesh, Enkidu est cite plus souvent avec Gilgamish qu'avec tout autre personnage.",
    "corpus": [
     "Epopee de Gilgamesh"
    ],
-   "prediction": "Le lien Enkidu-Gilgamish a le poids le plus fort parmi les liens d'Enkidu.",
-   "refutation": "Un autre personnage a un lien plus fort avec Enkidu que Gilgamish.",
-   "methode": "Graphe de l'epopee (blocs de 3 phrases) : tableau des liens les plus forts, lignes impliquant Enkidu.",
-   "donnees": "",
+   "prediction": "Dans le graphe agrege de l'epopee, le lien Enkidu-Gilgamish a le poids le plus fort parmi tous les liens d'Enkidu.",
+   "refutation": "Au moins un autre noeud du graphe a un poids de lien avec Enkidu strictement superieur a celui de Gilgamish. Une egalite ne refute pas : elle sera signalee comme telle.",
+   "methode": "Blocs de 3 phrases construits tablette par tablette (texte nettoye, notes d'editeur et titres exclus), 12 tablettes, 658 blocs en tout, agreges en un seul graphe avec la fonction construire de graphe_personnages.py (6 categories, spaCy en_core_web_sm + EntityRuler avant ner, comme dans l'application). Poids d'un lien = nombre de blocs ou les deux noms apparaissent. Noeuds detectes, fixes avant mesure : Adad, Anu, Anunnaki, Aruru, Enkidu, Enlil, Erech, Gilgamish, Hades, Humbaba, Igigi, Ishtar, Ishullanu, Mashu, Napishtim, Nergal, Ninurta, Nisir, Set, Shamash, Shanabi, Siduri, Tree of Life. Aucun alias : aucune variante d'orthographe d'Enkidu ou de Gilgamish n'existe parmi ces noeuds. Tout autre noeud compte comme autre personnage.",
+   "donnees": "sacred-texts-json-v2 commit 7d744cc (gilgamesh_complete.json, patterns_religieux.jsonl) ; sacred-texts-analyzer commit f891f90. Le script de mesure sera publie avec le resultat.",
    "resultat": "",
-   "limites": "Le decoupage en blocs de 3 phrases est arbitraire ; le texte n'est pas decoupe par verset ; noms absents des motifs invisibles.",
-   "statut": "non_testee",
-   "historique": []
+   "limites": "Le decoupage en blocs de 3 phrases est arbitraire. Le poids est brut, non normalise : Gilgamish (161 mentions) est le heros, un lien fort avec lui est en partie attendu. Les noms absents des motifs sont invisibles (Ea, Utnapishtim sous d'autres formes). Le noeud Set (1 mention) est probablement un faux positif. Une co-occurrence n'est pas une relation narrative. L'auteur n'a pas consulte les liens d'Enkidu et n'a pas parcouru toutes les tablettes avant d'enregistrer cette fiche.",
+   "statut": "en_cours",
+   "historique": [
+    {
+     "date": "2026-12-17",
+     "statut": "en_cours",
+     "note": "Fiche precisee et enregistree avant toute mesure des liens d'Enkidu. Noeuds et regles fixes ci-dessus."
+    }
+   ]
   },
   {
    "id": "H003",
