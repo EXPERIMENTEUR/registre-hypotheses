@@ -100,6 +100,29 @@
      "note": "Mesure faite avec test_h003.py inchange et les motifs du lot 8 : part de 33,1 % dans les chapitres 6 a 16 ; criteres inchanges."
     }
    ]
+  },
+  {
+   "id": "H005",
+   "exemple": false,
+   "titre": "Le lien Enkidu-Gilgamish depasse le hasard a frequences egales",
+   "enonce": "Dans l'Epopee de Gilgamesh (traduction R. Campbell Thompson, 1928), Enkidu et Gilgamish apparaissent ensemble dans plus de blocs de 3 phrases que ne le prevoit une repartition aleatoire des deux noms, a nombres de blocs par tablette egaux. Cette fiche prolonge H002, dont la mesure brute ne tenait pas compte de la frequence des noms.",
+   "corpus": [
+    "Epopee de Gilgamesh"
+   ],
+   "prediction": "Sur les 658 blocs, le nombre observe de blocs contenant a la fois Enkidu et Gilgamish (34 lors de H002) est superieur a celui obtenu dans au moins 99 % des repartitions aleatoires qui conservent, tablette par tablette, le nombre de blocs ou chaque nom apparait (p < 0,01).",
+   "refutation": "Valeur p >= 0,01 : au moins 1 % des 100 000 repartitions aleatoires donnent un nombre de blocs communs superieur ou egal au nombre observe. p = (k + 1) / (100 000 + 1), k etant le nombre de tirages dont le nombre de blocs communs est >= au nombre observe.",
+   "methode": "Unites : les memes 658 blocs de 3 phrases que H002 (tablette par tablette, texte nettoye, notes d'editeur et titres exclus, fonctions de l'application). Detection : spaCy en_core_web_sm + EntityRuler (patterns_religieux.jsonl) place avant ner, 6 categories du graphe, fusion des formes par la fonction _cle de graphe_personnages.py ; un nom est present dans un bloc si ce bloc figure dans le champ paragraphes de son noeud. Statistique : T = nombre de blocs contenant Enkidu et Gilgamish. Hypothese nulle : dans chaque tablette, les blocs contenant Enkidu et ceux contenant Gilgamish sont places independamment et uniformement parmi les blocs de cette tablette, leurs nombres par tablette etant conserves. 100 000 tirages, graine 12345. Verification de coherence : T observe doit valoir 34 (valeur de H002), sinon la mesure est suspendue et l'ecart expose. Sont aussi rapportes : T attendu moyen sous l'hypothese nulle et rapport T observe / T attendu. Controle 1 (descriptif, hors verdict) : toutes les paires de noeuds presents chacun dans au moins 5 blocs, meme procedure, correction de Benjamini-Hochberg. Controle 2 (negatif) : memes calculs apres redistribution aleatoire de l'ordre des 658 blocs sur tout le texte (graine 12345), qui detruit la structure narrative ; le nombre de paires significatives (q < 0,05) est rapporte et doit rester proche de zero ; s'il est notable, le resultat principal est signale comme non fiable.",
+   "donnees": "sacred-texts-json-v2 commit 7d744cc (gilgamesh_complete.json, patterns_religieux.jsonl) ; sacred-texts-analyzer commit 72fa02c. Le script de mesure sera publie avec le resultat.",
+   "resultat": "",
+   "limites": "Les blocs voisins ne sont pas independants (un episode s'etend sur plusieurs blocs) : le melange uniforme dans la tablette peut etre trop favorable a l'hypothese. Le decoupage en 3 phrases est arbitraire. Detection par motifs et modele anglais sur une traduction de 1928 : les noms absents des motifs ou ecrits autrement sont invisibles. Le test ne distingue pas une relation narrative d'une presence conjointe dans les memes scenes. Les tablettes ou un des deux noms est absent n'apportent rien a la statistique. Le resultat brut de H002 est connu de l'auteur avant la redaction de cette fiche : H005 n'est donc independante que sur la normalisation par la frequence.",
+   "statut": "en_cours",
+   "historique": [
+    {
+     "date": "2026-12-19",
+     "statut": "en_cours",
+     "note": "Fiche enregistree avant toute mesure normalisee. Regles, seuil et controles fixes ci-dessus."
+    }
+   ]
   }
  ]
 }
